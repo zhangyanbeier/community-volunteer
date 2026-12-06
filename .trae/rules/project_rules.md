@@ -25,6 +25,7 @@ code/
       interceptor/        拦截器
       util/               工具类
       common/             统一返回、常量、异常
+      annotation/         自定义注解（如角色权限）
     src/main/resources/application.yml
   web/                    前端 Vite 工程
   sql/                    建库建表与初始化脚本
@@ -36,6 +37,8 @@ code/
 - 分页参数统一 `page`、`pageSize`，分页结果用 MyBatis-Plus `Page`
 - Controller 只做参数接收与结果返回，业务逻辑放 Service
 - Mapper 接口必须标注 `@Mapper`（项目未开启全局 MapperScan）
+- 密码必须使用 BCrypt 加密存储，禁止明文或 MD5
+- 需要限制角色的接口用 `@RequireRole({"ADMIN"})` 标注，角色值为 ADMIN / COMMUNITY / VOLUNTEER
 - 表名小写下划线、字段小写下划线，实体用驼峰并加 `@TableName`
 - 所有表包含公共字段：`id` BIGINT 自增、`created_at`、`updated_at`、`deleted`（0 未删 / 1 已删）
 - 日期时间统一用 `LocalDateTime`，Jackson 输出格式 `yyyy-MM-dd HH:mm:ss`

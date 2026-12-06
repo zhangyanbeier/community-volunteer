@@ -26,11 +26,12 @@ public class JwtUtil {
     /**
      * 生成 Token
      */
-    public String createToken(Long userId, String username) {
+    public String createToken(Long userId, String username, String role) {
         Date now = new Date();
         return Jwts.builder()
                 .subject(String.valueOf(userId))
                 .claim("username", username)
+                .claim("role", role)
                 .issuedAt(now)
                 .expiration(new Date(now.getTime() + expiration))
                 .signWith(getKey())
