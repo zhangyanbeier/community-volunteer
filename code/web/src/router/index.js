@@ -2,7 +2,6 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { useUserStore } from '@/stores/user'
 
 const routes = [
-  { path: '/', redirect: '/home' },
   {
     path: '/login',
     name: 'Login',
@@ -10,9 +9,23 @@ const routes = [
     meta: { public: true }
   },
   {
-    path: '/home',
-    name: 'Home',
-    component: () => import('@/views/HomeView.vue')
+    path: '/',
+    component: () => import('@/layouts/MainLayout.vue'),
+    redirect: '/home',
+    children: [
+      {
+        path: 'home',
+        name: 'Home',
+        component: () => import('@/views/HomeView.vue'),
+        meta: { title: '首页' }
+      },
+      {
+        path: 'community',
+        name: 'Community',
+        component: () => import('@/views/community/CommunityView.vue'),
+        meta: { title: '社区管理' }
+      }
+    ]
   },
   {
     path: '/:pathMatch(.*)*',

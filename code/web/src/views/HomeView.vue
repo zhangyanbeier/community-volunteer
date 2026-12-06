@@ -1,57 +1,39 @@
 <template>
-  <div class="home-page">
-    <header class="home-header">
-      <div class="header-left">
-        <div class="brand-mark">志</div>
-        <div>
-          <h1>社区志愿活动组织平台</h1>
-          <p>欢迎回来，{{ userStore.userInfo?.realName || userStore.userInfo?.username || '志愿者' }}</p>
+  <div class="home-main">
+    <section class="stat-grid">
+      <div v-for="item in stats" :key="item.label" class="stat-card">
+        <span class="stat-label">{{ item.label }}</span>
+        <strong class="stat-value">{{ item.value }}</strong>
+        <span class="stat-desc">{{ item.desc }}</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>近 7 天活动报名趋势</h2>
+        <span class="panel-tip">示例数据，接入统计接口后替换</span>
+      </div>
+      <div ref="chartRef" class="chart"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>功能模块</h2>
+        <span class="panel-tip">按模块逐步接入</span>
+      </div>
+      <div class="module-grid">
+        <div v-for="module in modules" :key="module.name" class="module-card">
+          <h3>{{ module.name }}</h3>
+          <p>{{ module.desc }}</p>
         </div>
       </div>
-      <el-button plain @click="handleLogout">退出登录</el-button>
-    </header>
-
-    <main class="home-main">
-      <section class="stat-grid">
-        <div v-for="item in stats" :key="item.label" class="stat-card">
-          <span class="stat-label">{{ item.label }}</span>
-          <strong class="stat-value">{{ item.value }}</strong>
-          <span class="stat-desc">{{ item.desc }}</span>
-        </div>
-      </section>
-
-      <section class="panel">
-        <div class="panel-head">
-          <h2>近 7 天活动报名趋势</h2>
-          <span class="panel-tip">示例数据，接入统计接口后替换</span>
-        </div>
-        <div ref="chartRef" class="chart"></div>
-      </section>
-
-      <section class="panel">
-        <div class="panel-head">
-          <h2>功能模块</h2>
-          <span class="panel-tip">按模块逐步接入</span>
-        </div>
-        <div class="module-grid">
-          <div v-for="module in modules" :key="module.name" class="module-card">
-            <h3>{{ module.name }}</h3>
-            <p>{{ module.desc }}</p>
-          </div>
-        </div>
-      </section>
-    </main>
+    </section>
   </div>
 </template>
 
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
 import * as echarts from 'echarts'
-import { useUserStore } from '@/stores/user'
-
-const router = useRouter()
-const userStore = useUserStore()
 
 const chartRef = ref()
 let chart = null
@@ -105,11 +87,6 @@ function renderChart() {
   })
 }
 
-function handleLogout() {
-  userStore.logout()
-  router.replace('/login')
-}
-
 onMounted(() => {
   renderChart()
   window.addEventListener('resize', () => chart && chart.resize())
@@ -124,58 +101,10 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.home-page {
-  min-height: 100%;
-  padding-bottom: 40px;
-  background: #f5f7fa;
-}
-
-.home-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 18px 40px;
-  background: #ffffff;
-  border-bottom: 1px solid #e8eeec;
-}
-
-.header-left {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.brand-mark {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  font-size: 20px;
-  font-weight: 700;
-  color: #ffffff;
-  background: linear-gradient(135deg, #1d6f5f, #3ba07f);
-  border-radius: 12px;
-}
-
-.home-header h1 {
-  margin: 0 0 4px;
-  font-size: 18px;
-}
-
-.home-header p {
-  margin: 0;
-  font-size: 13px;
-  color: #8a9a96;
-}
-
 .home-main {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  max-width: 1180px;
-  padding: 24px 40px 0;
-  margin: 0 auto;
 }
 
 .stat-grid {
