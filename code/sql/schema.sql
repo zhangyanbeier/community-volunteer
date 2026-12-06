@@ -10,7 +10,7 @@ CREATE DATABASE IF NOT EXISTS `community_volunteer`
 USE `community_volunteer`;
 
 -- ------------------------------------------------------------
--- 1. 用户表（管理员 / 社区管理员 / 志愿者共用）
+-- 1. 用户表（管理员 / 志愿者共用）
 -- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS `sys_user` (
     `id`          BIGINT       NOT NULL AUTO_INCREMENT COMMENT '主键',
@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS `sys_user` (
     `gender`      TINYINT      NOT NULL DEFAULT 0 COMMENT '性别：0未知 1男 2女',
     `phone`       VARCHAR(20)           DEFAULT NULL COMMENT '手机号',
     `email`       VARCHAR(100)          DEFAULT NULL COMMENT '邮箱',
-    `role`        VARCHAR(20)  NOT NULL DEFAULT 'VOLUNTEER' COMMENT '角色：ADMIN管理员 COMMUNITY社区管理员 VOLUNTEER志愿者',
+    `role`        VARCHAR(20)  NOT NULL DEFAULT 'VOLUNTEER' COMMENT '角色：ADMIN管理员 VOLUNTEER志愿者',
     `status`      TINYINT      NOT NULL DEFAULT 1 COMMENT '状态：1正常 0禁用',
     `created_at`  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     `updated_at`  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',

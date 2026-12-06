@@ -13,7 +13,7 @@ import java.lang.annotation.Target;
 public @interface RequireRole {
 
     /**
-     * 允许访问的角色：ADMIN / COMMUNITY / VOLUNTEER
+     * 允许访问的角色：ADMIN / VOLUNTEER
      */
     String[] value();
 }

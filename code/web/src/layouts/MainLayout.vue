@@ -57,7 +57,6 @@ const activeMenu = computed(() => route.path)
 
 const roleLabels = {
   ADMIN: '管理员',
-  COMMUNITY: '社区管理员',
   VOLUNTEER: '志愿者'
 }
 const roleLabel = computed(() => roleLabels[userStore.userInfo?.role] || '用户')
